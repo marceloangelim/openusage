@@ -4,23 +4,35 @@ import SwiftUI
 /// Sample readings drawn with the real strip renderer, so each choice looks like the menu bar will.
 @MainActor
 enum MenuBarStylePreview {
-    private static let provider = Provider(id: "preview", kind: .claude, accountLabel: "")
+    private static let cache = NSCache<NSString, NSImage>()
 
-    static func image(style: MenuBarStyle, appearance: MenuBarAppearance) -> NSImage? {
-        var session = MenuBarContent.Item(id: "preview.session", provider: provider, label: "Session", value: "42%")
+    /// `kind` draws that provider's accent; without it the preview uses the default green. Images
+    /// are cached, because settings redraw often and each one is a full render.
+    static func image(style: MenuBarStyle, appearance: MenuBarAppearance, kind: ProviderKind? = nil) -> NSImage? {
+        let accent = kind.flatMap { appearance.usesProviderAccents ? appearance.providerAccents[$0.rawValue] : nil }
+        let key = [style.rawValue, "\(appearance.usesColor)", "\(appearance.showsPace)", appearance.barCorners.rawValue,
+                   "\(appearance.swapsPair)", kind?.rawValue ?? "", accent?.string ?? ""].joined(separator: "|") as NSString
+        if let cached = cache.object(forKey: key) { return cached }
+
+        let provider = Provider(id: "preview", kind: kind ?? .claude, accountLabel: "")
+        var session = MenuBarContent.Item(id: "preview.session", provider: provider, label: String(localized: "Session"), value: "42%")
         session.fraction = 0.42
         session.pace = 0.55
-        var weekly = MenuBarContent.Item(id: "preview.weekly", provider: provider, label: "Weekly", value: "68%")
+        var weekly = MenuBarContent.Item(id: "preview.weekly", provider: provider, label: String(localized: "Weekly"), value: "68%")
         weekly.fraction = 0.68
         weekly.pace = 0.5
         weekly.isWeekly = true
         var shown = appearance
         shown.style = style
         shown.providerStyles = [:]
-        shown.background = .whenOpen
+        shown.providerAccents = [:]
+        if let kind, let accent { shown.providerAccents[kind.rawValue] = accent }
+        shown.usesProviderAccents = true
         shown.iconScale = 1
         let content = MenuBarContent(items: [session, weekly], appearance: shown)
-        return MenuBarStripRenderer.image(for: content)
+        guard let image = MenuBarStripRenderer.image(for: content) else { return nil }
+        cache.setObject(image, forKey: key)
+        return image
     }
 }
 
@@ -93,7 +105,7 @@ struct MenuBarProviderStyleRow: View {
                 ProviderIcon(id: kind.rawValue, side: 16, inset: 0.04)
                 Text(kind.displayName)
                 Spacer()
-                if let image = MenuBarStylePreview.image(style: selection ?? appearance.style, appearance: appearance) {
+                if let image = MenuBarStylePreview.image(style: selection ?? appearance.style, appearance: appearance, kind: kind) {
                     Image(nsImage: image).renderingMode(image.isTemplate ? .template : .original)
                 }
                 Text(selection.map { LocalizedStringKey($0.label) } ?? "Same as Above").foregroundStyle(.secondary)

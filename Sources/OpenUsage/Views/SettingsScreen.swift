@@ -109,6 +109,44 @@ struct SettingsScreen: View {
             }
         }
         Section("Menu Bar") {
+            MenuBarStyleGrid(
+                selection: Binding(
+                    get: { layout.menuBarAppearance.style },
+                    set: { if let style = $0 { layout.menuBarAppearance.style = style } }
+                ),
+                appearance: layout.menuBarAppearance
+            )
+            Toggle("Pace Indicator", isOn: $layout.menuBarAppearance.showsPace)
+            Toggle("Color", isOn: $layout.menuBarAppearance.usesColor)
+            Toggle("Swap Inner and Outer", isOn: $layout.menuBarAppearance.swapsPair)
+            picker("Bar Corners", selection: $layout.menuBarAppearance.barCorners, options: MenuBarBarCorners.allCases.map { ($0, $0.label) })
+            picker("Background", selection: $layout.menuBarAppearance.background, options: MenuBarBackground.allCases.map { ($0, $0.label) })
+            picker("Background Material", selection: $layout.menuBarAppearance.backdropMaterial,
+                   options: MenuBarBackdropMaterial.allCases.map { ($0, $0.label) })
+            LabeledContent("Icon Size") {
+                HStack(spacing: 8) {
+                    Slider(value: $layout.menuBarAppearance.iconScale, in: MenuBarAppearance.iconScaleRange, step: 0.05)
+                        .frame(width: 120)
+                    Text("\(Int((layout.menuBarAppearance.iconScale * 100).rounded()))%")
+                        .monospacedDigit()
+                        .foregroundStyle(.secondary)
+                        .frame(width: 40, alignment: .trailing)
+                }
+            }
+            SettingsDisclosure("Style per Provider") {
+                ForEach(providerKinds, id: \.self) { kind in
+                    MenuBarProviderStyleRow(kind: kind, selection: providerStyle(kind), appearance: layout.menuBarAppearance)
+                }
+            }
+            SettingsDisclosure(title: "Color per Provider") {
+                Toggle("Color per Provider", isOn: $layout.menuBarAppearance.usesProviderAccents)
+                    .labelsHidden()
+                    .help("Turn all provider colors off or on without losing your picks")
+            } content: {
+                ForEach(providerKinds, id: \.self) { kind in
+                    MenuBarProviderAccentRow(kind: kind, appearance: $layout.menuBarAppearance)
+                }
+            }
             picker("Max Accounts Shown", selection: $layout.menuBarLimit, options: MenuBarLimit.allCases.map { ($0, $0.label) })
             Toggle(isOn: $layout.menuBarPriorityOnly) {
                 titled("Show Priority Only", info: "Show only limits that need attention\nbased on your set thresholds.")
@@ -239,6 +277,23 @@ struct SettingsScreen: View {
         } header: {
             Text("Debug")
         }
+    }
+
+    /// Providers with an account, in the order the dashboard shows them.
+    private var providerKinds: [ProviderKind] {
+        var seen = Set<ProviderKind>()
+        return layout.registry.providers.map(\.kind).filter { seen.insert($0).inserted }
+    }
+
+    private func providerStyle(_ kind: ProviderKind) -> Binding<MenuBarStyle?> {
+        Binding(
+            get: { layout.menuBarAppearance.providerStyles[kind.rawValue] },
+            set: { style in
+                var appearance = layout.menuBarAppearance
+                appearance.providerStyles[kind.rawValue] = style
+                layout.menuBarAppearance = appearance
+            }
+        )
     }
 
     private func picker<Value: Hashable>(_ label: LocalizedStringKey, selection: Binding<Value>, options: [(Value, String)]) -> some View {

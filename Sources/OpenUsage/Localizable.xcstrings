@@ -204,6 +204,9 @@
         }
       }
     },
+    "%lld%%" : {
+      "shouldTranslate" : false
+    },
     "%lld%% left" : {
       "localizations" : {
         "zh-Hans" : {
@@ -454,6 +457,16 @@
         }
       }
     },
+    "Always" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "始终"
+          }
+        }
+      }
+    },
     "Amp Free" : {
       "shouldTranslate" : false
     },
@@ -560,6 +573,36 @@
         }
       }
     },
+    "Back to Default" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢复默认"
+          }
+        }
+      }
+    },
+    "Background" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "背景"
+          }
+        }
+      }
+    },
+    "Background Material" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "背景材质"
+          }
+        }
+      }
+    },
     "Balance" : {
       "localizations" : {
         "zh-Hans" : {
@@ -570,12 +613,42 @@
         }
       }
     },
+    "Bar Corners" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "条形圆角"
+          }
+        }
+      }
+    },
     "Beta Updates" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beta 版更新"
+          }
+        }
+      }
+    },
+    "Blue" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "蓝色"
+          }
+        }
+      }
+    },
+    "Blur" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模糊"
           }
         }
       }
@@ -776,6 +849,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "授权码"
+          }
+        }
+      }
+    },
+    "Color" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "颜色"
+          }
+        }
+      }
+    },
+    "Color per Provider" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "各服务商颜色"
+          }
+        }
+      }
+    },
+    "Colors" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "颜色"
           }
         }
       }
@@ -1070,6 +1173,16 @@
         }
       }
     },
+    "Custom" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自定义"
+          }
+        }
+      }
+    },
     "Customize" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1116,6 +1229,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "调试"
+          }
+        }
+      }
+    },
+    "Default" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "默认"
           }
         }
       }
@@ -1216,6 +1339,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "完成"
+          }
+        }
+      }
+    },
+    "Double Bar" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "双条"
+          }
+        }
+      }
+    },
+    "Double Ring" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "双环"
           }
         }
       }
@@ -1473,6 +1616,16 @@
         }
       }
     },
+    "Green" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "绿色"
+          }
+        }
+      }
+    },
     "Grok Bot" : {
       "shouldTranslate" : false
     },
@@ -1502,6 +1655,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Grok 团队账户没有个人配额。"
+          }
+        }
+      }
+    },
+    "Half Ring" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "半环"
           }
         }
       }
@@ -1542,6 +1705,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "OpenUsage 写入 macOS 日志的详细程度。复现问题时请选择“调试”。"
+          }
+        }
+      }
+    },
+    "Icon Size" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "图标大小"
           }
         }
       }
@@ -1692,6 +1865,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "浅色"
+          }
+        }
+      }
+    },
+    "Lime" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "青柠"
           }
         }
       }
@@ -1902,6 +2085,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "需要处理"
+          }
+        }
+      }
+    },
+    "Neutral" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中性"
           }
         }
       }
@@ -2296,6 +2489,16 @@
         }
       }
     },
+    "Orange" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "橙色"
+          }
+        }
+      }
+    },
     "Orb Hours" : {
       "localizations" : {
         "zh-Hans" : {
@@ -2426,6 +2629,16 @@
         }
       }
     },
+    "Pace Indicator" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "进度指示"
+          }
+        }
+      }
+    },
     "Pace Marks" : {
       "localizations" : {
         "zh-Hans" : {
@@ -2452,6 +2665,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "如果浏览器显示了授权码，请粘贴到这里。"
+          }
+        }
+      }
+    },
+    "Pink" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "粉色"
           }
         }
       }
@@ -2502,6 +2725,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "隐私模式"
+          }
+        }
+      }
+    },
+    "Purple" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "紫色"
           }
         }
       }
@@ -2672,6 +2905,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在刷新"
+          }
+        }
+      }
+    },
+    "Remove" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除"
           }
         }
       }
@@ -2886,12 +3129,32 @@
         }
       }
     },
+    "Round" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "圆形"
+          }
+        }
+      }
+    },
     "Running Out" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "即将用完"
+          }
+        }
+      }
+    },
+    "Same as Above" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同上"
           }
         }
       }
@@ -3236,6 +3499,46 @@
         }
       }
     },
+    "Single Bar" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "单条"
+          }
+        }
+      }
+    },
+    "Single Bar with Name" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "单条带名称"
+          }
+        }
+      }
+    },
+    "Single Ring" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "单环"
+          }
+        }
+      }
+    },
+    "Soft" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "柔和"
+          }
+        }
+      }
+    },
     "Sonnet" : {
       "shouldTranslate" : false
     },
@@ -3272,6 +3575,36 @@
         }
       }
     },
+    "Style per Provider" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按服务商设置样式"
+          }
+        }
+      }
+    },
+    "Suggested" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推荐"
+          }
+        }
+      }
+    },
+    "Swap Inner and Outer" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "内外环互换"
+          }
+        }
+      }
+    },
     "System" : {
       "localizations" : {
         "zh-Hans" : {
@@ -3288,6 +3621,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "系统设置"
+          }
+        }
+      }
+    },
+    "Teal" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "青色"
           }
         }
       }
@@ -3318,6 +3661,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "终端助手"
+          }
+        }
+      }
+    },
+    "Text" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文字"
           }
         }
       }
@@ -3732,12 +4085,32 @@
         }
       }
     },
+    "Translucent" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "半透明"
+          }
+        }
+      }
+    },
     "Try Again" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "重试"
+          }
+        }
+      }
+    },
+    "Turn all provider colors off or on without losing your picks" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一键关闭或开启所有服务商颜色，不丢失已选颜色"
           }
         }
       }
@@ -3922,6 +4295,16 @@
         }
       }
     },
+    "Vertical Bars" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "竖条"
+          }
+        }
+      }
+    },
     "View All Usage" : {
       "localizations" : {
         "zh-Hans" : {
@@ -4022,6 +4405,16 @@
         }
       }
     },
+    "When Open" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开时"
+          }
+        }
+      }
+    },
     "When a limit turns critically low" : {
       "localizations" : {
         "zh-Hans" : {
@@ -4058,6 +4451,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "将在重置前用完"
+          }
+        }
+      }
+    },
+    "Yellow" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "黄色"
           }
         }
       }

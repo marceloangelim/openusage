@@ -17,7 +17,7 @@ final class DisplaySettingsTests: QuietWindowTestCase {
     func testDisplayStartsWithUsageAndResetSettings() async throws {
         try await assertHeadingsAndPickers(.display, [
             "Usage", WidgetDisplayMode.remaining.label, ResetDisplayMode.relative.label,
-            "Menu Bar", "3", "Unify Accounts",
+            "Menu Bar", MenuBarBarCorners.soft.label, MenuBarBackground.whenOpen.label, MenuBarBackdropMaterial.blur.label, "3", "Unify Accounts",
         ])
     }
 
@@ -51,7 +51,9 @@ final class DisplaySettingsTests: QuietWindowTestCase {
         func prioritySwitch() -> NSObject? {
             let all = accessibilityNodes(in: host)
             guard let heading = all.firstIndex(where: { $0.value(forKey: "accessibilityLabel") as? String == "Menu Bar" }) else { return nil }
-            return all.dropFirst(heading + 1).first { $0.value(forKey: "accessibilityRole") as? String == NSAccessibility.Role.checkBox.rawValue }
+            // Style, Pace Indicator and Color come first; Show Priority Only is the last switch in the section.
+            let end = all.firstIndex { $0.value(forKey: "accessibilityLabel") as? String == "Unify Accounts" } ?? all.endIndex
+            return all[(heading + 1)..<end].last { $0.value(forKey: "accessibilityRole") as? String == NSAccessibility.Role.checkBox.rawValue }
         }
         try await waitUntil { prioritySwitch() != nil }
         XCTAssertTrue(texts(in: host).contains("Max Accounts Shown"))

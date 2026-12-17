@@ -6,12 +6,22 @@ struct MenuBarContent: Equatable {
         let provider: Provider
         let label: String
         let value: String
+        /// How full the limit's bar or ring is. Nil for a reading without a cap, which stays text.
+        var fraction: Double?
+        /// Where an even pace through the window would be, measured the way the bar fills.
+        var pace: Double?
+        var severity: WidgetData.MeterSeverity = .normal
+        /// A weekly window, which colored rings draw in blue so it reads apart from the session.
+        var isWeekly = false
+        /// Time until the window renews, like `2d` or `5h`, once the limit is used up.
+        var resetLabel: String?
 
         var description: String { "\(provider.fullName) \(label) \(value)" }
     }
 
     var items: [Item] = []
     var updateAvailable = false
+    var appearance = MenuBarAppearance()
     var availableWidth: CGFloat = .infinity
 
     var isEmpty: Bool { items.isEmpty }
@@ -33,7 +43,7 @@ extension WidgetDataStore {
     func menuBarItems(using layout: LayoutStore, now: Date = Date()) -> [MenuBarContent.Item] {
         let accounts = menuBarFamilies(using: layout).flatMap(\.accounts)
         let selected = Set(accounts.flatMap { layout.menuBarIDs(for: $0) })
-        return MenuBarContentBuilder.items(accounts: accounts, selected: selected, limit: layout.menuBarLimit) { line in
+        return MenuBarContentBuilder.items(accounts: accounts, selected: selected, limit: layout.menuBarLimit, now: now) { line in
             !layout.menuBarPriorityOnly ||
                 PriorityItem.Reason(line, now: now, burningFast: burningFast, useItOrLoseIt: showsUseItOrLoseIt) != nil
         }
@@ -41,9 +51,17 @@ extension WidgetDataStore {
 }
 
 enum MenuBarContentBuilder {
+    /// Days while a day or more is left, then hours, then minutes.
+    static func shortCountdown(to date: Date, now: Date) -> String {
+        let seconds = max(0, date.timeIntervalSince(now))
+        if seconds >= 86_400 { return String(localized: "\(Int((seconds / 86_400).rounded(.down)))d") }
+        if seconds >= 3_600 { return String(localized: "\(Int((seconds / 3_600).rounded(.down)))h") }
+        return String(localized: "\(max(1, Int((seconds / 60).rounded(.down))))m")
+    }
+
     /// Only accounts with a matching reading count. A unified card is already one account.
     static func items(
-        accounts: [DashboardAccount], selected: Set<String>, limit: MenuBarLimit = .all,
+        accounts: [DashboardAccount], selected: Set<String>, limit: MenuBarLimit = .all, now: Date = Date(),
         include: (DashboardLine) -> Bool = { _ in true }
     ) -> [MenuBarContent.Item] {
         var items: [MenuBarContent.Item] = []
@@ -52,7 +70,25 @@ enum MenuBarContentBuilder {
             let readings = account.lines.compactMap { line -> MenuBarContent.Item? in
                 guard line.isSelected(in: selected), include(line) else { return nil }
                 let data = line.data
-                return .init(id: line.id, provider: account.provider, label: data.title, value: data.menuBarValue)
+                var item = MenuBarContent.Item(id: line.id, provider: account.provider, label: data.title, value: data.menuBarValue)
+                if data.hasMeterStyleToggle {
+                    item.fraction = data.fraction
+                    item.severity = data.severity
+                    if data.isSpent, let resetsAt = data.resetsAt { item.resetLabel = MenuBarContentBuilder.shortCountdown(to: resetsAt, now: now) }
+                    item.isWeekly = line.descriptor.key.lowercased().hasSuffix("weekly")
+                    // The Pace Marks setting is for the dashboard; the menu bar has its own switch.
+                    var paced = data
+                    paced.showsPaceMarks = true
+                    item.pace = paced.paceMark(now: now)
+                } else if data.hasData, let value = data.values.first, let capacity = value.capacity, capacity > 0 {
+                    // A balance drains from what it was filled to, whatever Show Usage As says.
+                    let left = min(max(value.number / capacity, 0), 1)
+                    let percentLeft = Int((left * 100).rounded())
+                    item.fraction = left
+                    item.severity = percentLeft <= data.priorityLimits.critical ? .critical
+                        : percentLeft <= data.priorityLimits.warning ? .warning : .normal
+                }
+                return item
             }
             guard !readings.isEmpty else { continue }
             items.append(contentsOf: readings)

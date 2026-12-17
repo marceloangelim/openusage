@@ -37,7 +37,10 @@ enum OpenRouterUsageMapper {
             throw ProviderError.invalidResponse
         }
         let balance = max(0, max(0, totalCredits) - max(0, totalUsage))
-        return [.values(label: "Balance", values: [MetricValue(number: balance, kind: .dollars)])]
+        var value = MetricValue(number: balance, kind: .dollars)
+        // Credits bought to date. The dashboard still shows a balance, never a meter; only a menu bar ring reads this.
+        value.capacity = totalCredits > 0 ? totalCredits : nil
+        return [.values(label: "Balance", values: [value])]
     }
 
     static func keysPage(_ body: Data) throws -> [[UsageWindow: UsageTotals]] {

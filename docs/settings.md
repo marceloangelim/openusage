@@ -34,6 +34,8 @@ Click a limit's amount or reset on the dashboard to flip either one.
 Open [Settings → Display](../assets/menu-bar-display.png) to change these options.
 From **All Usage → Customize**, click **Open Settings** to go there directly.
 
+- **Style, Pace Indicator, Color, Swap Inner and Outer, Background, Icon Size.** Draw menu bar readings
+  as text, bars, or rings, with an optional pill behind them. See [Menu bar](menu-bar.md#style).
 - **Max Accounts Shown.** Choose 1 through 5 or All. The default is 3. Each account with
   [readings to show](menu-bar.md#max-accounts-shown) counts once, in All Usage order.
 - **Show Priority Only.** Show [selected readings](menu-bar.md#show-priority-only) only while they

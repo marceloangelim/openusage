@@ -6,6 +6,8 @@ struct MetricValue: Hashable, Sendable, Codable {
     /// The value's unit word, such as "credits", kept in English and shown in the app's language.
     var label: String?
     var currencyCode: String?
+    /// What a balance was filled to, when the provider reports it. A menu bar ring drains from it.
+    var capacity: Double?
 
     init(number: Double, kind: MetricKind, label: LocalizedStringResource? = nil, currencyCode: String? = nil) {
         self.init(number: number, kind: kind, englishLabel: label?.key, currencyCode: currencyCode)

@@ -102,6 +102,7 @@ final class StatusItemController: NSObject {
     private let updater: UpdaterController
     private let statusItem: NSStatusItem
     private var stripGate = StripGate()
+    private let backdrop = MenuBarBackdrop()
     private var priorityTick: Task<Void, Never>?
     private var placementTask: Task<Void, Never>?
     private let panel: MenuBarPanel
@@ -196,6 +197,7 @@ final class StatusItemController: NSObject {
         center.addObserver(self, selector: #selector(schedulePlacement(_:)),
                            name: NSApplication.didChangeScreenParametersNotification, object: nil)
         stripGate.place(availableStripWidth, on: button)
+        syncBackdrop()
     }
 
     // AppKit resizes the button and moves it in separate steps. Measuring between them can
@@ -206,6 +208,7 @@ final class StatusItemController: NSObject {
             do { try await Task.sleep(for: .milliseconds(180)) } catch { return }
             guard let self, let button = statusItem.button else { return }
             stripGate.place(availableStripWidth, on: button)
+            syncBackdrop()
         }
     }
 
@@ -332,8 +335,16 @@ final class StatusItemController: NSObject {
     private func showStrip() {
         let items = container.hideFromScreenShare.isConcealing ? [] : container.dataStore.menuBarItems(using: container.layout)
         let content = MenuBarContent(items: items, updateAvailable: updater.availableUpdateVersion != nil,
+                                     appearance: container.layout.menuBarAppearance,
                                      availableWidth: stripGate.measuredWidth)
         if let button = statusItem.button { stripGate.show(content, on: button) }
+        syncBackdrop()
+    }
+
+    private func syncBackdrop() {
+        guard let button = statusItem.button else { return }
+        backdrop.update(button: button, statusItem: statusItem, appearance: container.layout.menuBarAppearance,
+                        isOpen: panel.isVisible, image: button.image)
     }
 
     @objc private func statusButtonClicked() {
@@ -397,6 +408,7 @@ final class StatusItemController: NSObject {
         panel.makeKeyAndOrderFront(nil)
         panel.clearStrayFocus()
         button.highlight(true)
+        syncBackdrop()
         outsideClickMonitor.start()
     }
 
@@ -410,6 +422,7 @@ final class StatusItemController: NSObject {
         panel.orderOut(nil)
         outsideClickMonitor.stop()
         statusItem.button?.highlight(false)
+        syncBackdrop()
         heightController.finishClosing()
     }
 }

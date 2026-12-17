@@ -12,6 +12,36 @@ You can also right-click a reading in All Usage and toggle **Show in Menu Bar**.
 A [unified reading](dashboard.md#unify-multiple-accounts) is checked if it’s selected on at
 least one account where it’s visible. Hidden readings keep their saved choices.
 
+## Style
+
+In **Settings → Display → Menu Bar**, choose how each reading is drawn.
+
+| Style | Looks like |
+| --- | --- |
+| Text | The percentage, as before. This is the default. |
+| Single Bar | One horizontal bar per reading. |
+| Double Bar | Two stacked bars, such as Session over Weekly. |
+| Single Bar with Name | One bar with the reading’s name underneath. |
+| Single Ring | One ring per reading, with the provider’s icon in the center. |
+| Double Ring | Two rings, one inside the other, with the provider’s icon in the center. |
+
+- **Pace Indicator** adds a tick where usage would be at an even pace through the window,
+  measured the way the bar or ring fills. It follows **Show Usage As**, and doesn’t depend on
+  **Pace Marks**.
+- **Color** fills with green, orange, or red from the limit’s [thresholds](settings.md#thresholds).
+  A single ring draws a healthy Weekly reading in blue. Text turns orange or red when a limit is low,
+  and a used-up ring shows when it renews (`2d`, `5h`, `40m`) in place of the icon. Off keeps the strip
+  a single color that follows the menu bar.
+- **Swap Inner and Outer** puts the first reading of a double glyph inside (rings) or below (bars).
+- **Style per Provider** lets a provider use its own style instead of the one above.
+- **Background** is a pill behind the strip, shown **When Open** (while the panel is open, in place of
+  the system click highlight) or **Always**. **Background Material** is **Translucent** or **Blur**. The
+  pill is padded 4 pt on every side, with ends concentric with the strip. A text-only strip keeps the
+  system highlight.
+- **Icon Size** draws the strip at 60% to 100% of its size.
+- Double styles pair the first two readings of an account. A reading without a cap, such as a
+  balance, shows as text, except OpenRouter’s Balance: its ring drains from the credits bought to date.
+
 ## Max Accounts Shown
 
 In **Settings → Display → Menu Bar**, choose **1** through **5** or **All**.

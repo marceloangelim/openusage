@@ -34,10 +34,13 @@ final class OpenRouterUsageMapperTests: XCTestCase {
         XCTAssertNil(try keyLimit(#""limit":null,"limit_remaining":null,"limit_reset":null"#))
     }
 
-    /// `total_credits` is every credit ever bought, not a limit, so the credits show as a balance and never as a meter.
+    /// `total_credits` is every credit ever bought, not a limit, so the credits show as a balance and never as a meter
+    /// on the dashboard. It rides along as the balance's capacity, which only a menu bar ring reads.
     func testCreditsShowOnlyTheBalance() throws {
+        var empty = MetricValue(number: 0, kind: .dollars)
+        empty.capacity = 10
         XCTAssertEqual(try OpenRouterUsageMapper.creditsLines(body(#"{"data":{"total_credits":10,"total_usage":12.5}}"#)), [
-            .values(label: "Balance", values: [MetricValue(number: 0, kind: .dollars)])
+            .values(label: "Balance", values: [empty])
         ])
         XCTAssertThrowsError(try OpenRouterUsageMapper.creditsLines(body(#"{"data":{"total_credits":100}}"#)))
     }

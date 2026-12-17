@@ -21,4 +21,6 @@ struct LayoutState: Codable, Equatable {
     var seededProviderIDs: Set<String> = []
     /// Providers whose accounts show as one card, with each limit once.
     var unifiedProviderKinds: Set<ProviderKind> = []
+    /// Absent until the user changes a menu bar display option, so older saved layouts still load.
+    var menuBarAppearance: MenuBarAppearance?
 }
